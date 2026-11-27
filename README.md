@@ -9,13 +9,15 @@ The `Dockerfile` is self-contained: it builds the React frontend, installs the E
 Defaults: app `8000`, MariaDB `3307` on the host (`3306` in the container), database `shopease_lab`, app user `shopease_lab` / `LabPass123!`, setup user `shopease_setup` / `SetupPass123!` (entrypoint only).
 
 ```bash
-cd /opt/ShopEase
-docker rm -f shopease 2>/dev/null
 docker build -t shopease .
-docker run -d --name shopease -p 8000:8000 -p 3307:3306 shopease
+docker run -d --name shopease -p 8000:8000 -p 3306:3306 shopease
 
 # Wait for DB setup + backend to finish
 until curl -sf http://127.0.0.1:8000/api/challenges >/dev/null; do sleep 1; done
+```
+
+```bash
+docker rm -f shopease 2>/dev/null
 ```
 
 `docker run -d` returns before setup finishes. Use the wait loop to avoid `Connection reset by peer`.
