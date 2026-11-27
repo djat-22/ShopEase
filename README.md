@@ -9,16 +9,18 @@ The `Dockerfile` is self-contained: it builds the React frontend, installs the E
 Defaults: app `8000`, MariaDB `3307` on the host (`3306` in the container), database `shopease_lab`, app user `shopease_lab` / `LabPass123!`, setup user `shopease_setup` / `SetupPass123!` (entrypoint only).
 
 ```bash
-cd shopease
+cd /opt/ShopEase
 
 docker build -t shopease .
-docker run -d --name shopease -p 8000:8000 -p 3307:3306 shopease
+docker run -d --name shopease -v shopease-db:/var/lib/mysql -p 8000:8000 -p 3307:3306 shopease
 
 # Wait for DB setup + backend to finish
 until curl -sf http://127.0.0.1:8000/api/challenges >/dev/null; do sleep 1; done
 ```
 
 `docker run -d` returns before setup finishes. Use the wait loop to avoid `Connection reset by peer`.
+
+The `shopease-db` volume stores the database, so users you create in the app survive container restarts and rebuilds. To wipe everything and start clean: `docker rm -f shopease && docker volume rm shopease-db`.
 
 ## Access
 
@@ -33,12 +35,10 @@ until curl -sf http://127.0.0.1:8000/api/challenges >/dev/null; do sleep 1; done
 
 ```bash
 docker restart shopease              # keeps DB, resets challenge progress
-docker stop shopease && docker rm shopease
+docker stop shopease && docker rm shopease   # keeps DB (shopease-db volume)
 docker ps --filter name=shopease
 docker logs shopease
 ```
-
-Removing the container also removes its embedded database.
 
 ## Docker Compose (optional)
 
@@ -51,10 +51,10 @@ docker compose restart
 docker compose down
 ```
 
-Do not run the standalone container and Compose at the same time both publish host port `3307`.
+Do not run the standalone container and Compose at the same time; both publish host port `3307`.
 
 ## Notes
 
 - Lab only. Do not expose publicly.
 - SQL errors are intentionally disclosed for training.
-- After changing source code, rebuild with `docker build -t shopease .`.
+- After changing source code, rebuild with `docker build -t shopease .` — keep the same `-v shopease-db:/var/lib/mysql` flag.
