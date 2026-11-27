@@ -16,10 +16,6 @@ docker run -d --name shopease -p 8000:8000 -p 3306:3306 shopease
 until curl -sf http://127.0.0.1:8000/api/challenges >/dev/null; do sleep 1; done
 ```
 
-```bash
-docker rm -f shopease 2>/dev/null
-```
-
 `docker run -d` returns before setup finishes. Use the wait loop to avoid `Connection reset by peer`.
 
 ## Access
@@ -54,13 +50,6 @@ docker compose down
 ```
 
 Do not run the standalone container and Compose at the same time; both publish host port `3307`.
-
-## Verify / test
-
-```bash
-curl http://127.0.0.1:8000/api/challenges
-node tests/sqli/run.js all
-```
 
 ## Notes
 
