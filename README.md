@@ -12,7 +12,7 @@ Defaults: app `8000`, MariaDB `3307` on the host (`3306` in the container), data
 cd shopease
 
 docker build -t shopease .
-docker run -d --name shopease -p 8000:8000 -p 3306:3306 shopease
+docker run -d --name shopease -p 8000:8000 -p 3307:3306 shopease
 
 # Wait for DB setup + backend to finish
 until curl -sf http://127.0.0.1:8000/api/challenges >/dev/null; do sleep 1; done
@@ -51,7 +51,7 @@ docker compose restart
 docker compose down
 ```
 
-Do not run the standalone container and Compose at the same time; both publish host port `3307`.
+Do not run the standalone container and Compose at the same time both publish host port `3307`.
 
 ## Notes
 
