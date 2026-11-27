@@ -30,7 +30,7 @@ The setup user has `ALL PRIVILEGES ... WITH GRANT OPTION` and is used only on fi
 ### Build and start
 
 ```bash
-cd /home/diya/ShopEase
+cd /opt/ShopEase
 
 # Remove an old container with the same name, if present
 docker rm -f shopease 2>/dev/null
@@ -107,7 +107,7 @@ If `DB_HOST` is set to anything other than `127.0.0.1` or `localhost`, the embed
 `docker-compose.yml` uses a separate `mysql:8.0` service instead of the embedded MariaDB. It mounts the same SQL files into the database container and uses a named `db_data` volume.
 
 ```bash
-cd /home/diya/ShopEase
+cd /opt/ShopEase
 
 docker compose up --build -d
 docker compose ps

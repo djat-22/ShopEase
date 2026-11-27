@@ -16,7 +16,7 @@ Key corrections from the older copy:
 
 ```bash
 # Full automated suite
-cd /home/diya/ShopEase
+cd /opt/ShopEase
 node tests/sqli/run.js all
 
 # Focused runs

@@ -16,7 +16,7 @@ Key corrections from the older copy:
 Quick setup:
 
 ```bash
-cd /home/diya/ShopEase
+cd /opt/ShopEase
 mysql -h 127.0.0.1 -P 3306 -u root -p < database/mysql/schema.sql
 mysql -h 127.0.0.1 -P 3306 -u root -p shopease_lab < database/mysql/seed.sql
 mysql -h 127.0.0.1 -P 3306 -u root -p shopease_lab < database/mysql/images.sql
