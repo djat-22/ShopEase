@@ -1,7 +1,7 @@
 -- ShopEase Seed Data (regenerated)
 USE shopease_lab;
 
-INSERT IGNORE INTO `users` (`id`, `email`, `password_hash`, `first_name`, `last_name`, `phone`, `role`, `email_verified`, `is_active`, `remember_token`, `reset_token`, `reset_token_expires`, `created_at`, `updated_at`) VALUES (1,'admin@shopease.com','$2a$12$LQv3eHaFk1NzM0rEjR4D.uKk.gQ6PT1xQWT8Ujkg7R5E.9R5Q5YTC','Admin','User','+1-555-0000','admin',1,1,NULL,NULL,NULL,'2026-11-26 09:45:49','2026-11-26 09:45:49'),
+INSERT IGNORE INTO `users` (`id`, `email`, `password_hash`, `first_name`, `last_name`, `phone`, `role`, `email_verified`, `is_active`, `remember_token`, `reset_token`, `reset_token_expires`, `created_at`, `updated_at`) VALUES (1,'admin@shopease.com','$2a$12$zoS9KP.9JAsz/Lm1rvqrTuPOTzgk8p5CrjmoOHjyVc9NnCjRn95su','Admin','User','+1-555-0000','admin',1,1,NULL,NULL,NULL,'2026-11-26 09:45:49','2026-11-26 09:45:49'),
 (2,'admin2@shopease.com','$2a$10$lX5vQUY.gEOpfMmiUEXJnOyV.PgGtL3zD66f99tZYUcD143vda8R6','Admin','Two','+1-555-0001','admin',1,1,NULL,NULL,NULL,'2026-11-26 10:15:50','2026-11-26 10:15:50');
 INSERT IGNORE INTO `users` (`id`, `email`, `password_hash`, `first_name`, `last_name`, `phone`, `role`, `email_verified`, `is_active`, `remember_token`, `reset_token`, `reset_token_expires`, `created_at`, `updated_at`) VALUES
 (3,'ravi.bhatia975@mail.com','$2a$10$jTHOGeDZH5L4HJgtDuwe9.YLzW1nhY/l5BDVIyjilydvj.DZMdyqu','Ravi','Bhatia',NULL,'customer',0,1,NULL,NULL,NULL,'2026-11-27 00:00:00','2026-11-27 00:00:00'),
